@@ -178,3 +178,71 @@ describe('POST /orders', () => {
     expect(elapsedMs).toBeLessThan(400);
   });
 });
+
+describe('order history', () => {
+  async function shopWith(payment: RequestHandler) {
+    return startOrderService({
+      userServiceUrl: await fakeUserService(),
+      paymentServiceUrl: await fakePaymentService(payment),
+    });
+  }
+
+  it("lists a customer's orders newest first, whatever happened to the payment", async () => {
+    let calls = 0;
+    const baseUrl = await shopWith((req, res) => {
+      calls += 1;
+      if (calls === 2) {
+        res.status(402).json({ orderId: req.body.orderId, status: 'declined' });
+        return;
+      }
+      approve(req, res, () => undefined);
+    });
+
+    const first = await (await placeOrder(baseUrl, validOrder)).json();
+    const second = await (await placeOrder(baseUrl, { ...validOrder, amount: 99_999 })).json();
+
+    const response = await fetch(`${baseUrl}/orders?userId=u_1`);
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual([
+      { ...second, createdAt: expect.any(String) },
+      { ...first, createdAt: expect.any(String) },
+    ]);
+  });
+
+  it('keeps other customers out of the list', async () => {
+    const baseUrl = await shopWith(approve);
+    await placeOrder(baseUrl, validOrder);
+
+    expect(await (await fetch(`${baseUrl}/orders?userId=u_2`)).json()).toEqual([]);
+  });
+
+  it('does not record an order for a customer that does not exist', async () => {
+    const baseUrl = await shopWith(approve);
+    await placeOrder(baseUrl, { ...validOrder, userId: 'u_missing' });
+
+    expect(await (await fetch(`${baseUrl}/orders?userId=u_missing`)).json()).toEqual([]);
+  });
+
+  it('asks for a userId when listing', async () => {
+    const baseUrl = await shopWith(approve);
+
+    const response = await fetch(`${baseUrl}/orders`);
+
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({ error: 'userId is required' });
+  });
+
+  it('returns one order by id, and 404 for an unknown id', async () => {
+    const baseUrl = await shopWith(approve);
+    const placed = await (await placeOrder(baseUrl, validOrder)).json();
+
+    const found = await fetch(`${baseUrl}/orders/${placed.orderId}`);
+    const missing = await fetch(`${baseUrl}/orders/ord_missing`);
+
+    expect(found.status).toBe(200);
+    expect(await found.json()).toEqual({ ...placed, createdAt: expect.any(String) });
+    expect(missing.status).toBe(404);
+    expect(await missing.json()).toEqual({ error: 'order not found' });
+  });
+});
