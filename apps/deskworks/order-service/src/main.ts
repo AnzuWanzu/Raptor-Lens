@@ -1,20 +1,9 @@
 import { createApp } from './app';
+import { loadConfig } from './config';
 
-function requiredEnv(name: string): string {
-  const value = process.env[name];
-  if (!value) {
-    throw new Error(`${name} is not set`);
-  }
-  return value;
-}
+const { port, ...config } = loadConfig();
+const app = createApp(config);
 
-const app = createApp({
-  userServiceUrl: requiredEnv('USER_SERVICE_URL'),
-  paymentServiceUrl: requiredEnv('PAYMENT_SERVICE_URL'),
-  upstreamTimeoutMs: Number(process.env.UPSTREAM_TIMEOUT_MS ?? 2000),
-});
-
-const port = process.env.PORT || 3102;
 const server = app.listen(port, async (error?: Error) => {
   // A failed listen also reaches the 'error' listener below
   if (error) {
