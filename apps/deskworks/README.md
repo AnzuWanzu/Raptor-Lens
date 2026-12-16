@@ -11,6 +11,30 @@ Express services and a React storefront. No real money moves.
 | `payment-service` | 3103 | Takes payments, and can be told to fail                    |
 | `product-service` | 3104 | The product catalog (`GET /products`)                      |
 
+## How the code is laid out
+
+Each service has the same layers, so once you know one you know them all:
+
+```text
+apps/deskworks/order-service/src/
+├── main.ts            starts the server
+├── config.ts          reads env vars, in one place
+├── app.ts             wires the layers together
+├── routes/            HTTP: request in, status code out
+├── services/          business rules (the checkout lives here)
+├── repositories/      where data is kept (in memory for now)
+└── clients/           calls to other services (order-service only)
+```
+
+A request flows down the layers and the answer flows back up:
+route → service → repository or client. Only routes know about HTTP, and only
+repositories know where data lives, so swapping the in-memory store for a database
+touches one file per service.
+
+The shapes that travel between services (users, products, orders, payments) live in
+`libs/deskworks/contracts` and are imported as `@deskworks/contracts`, by the services
+and the storefront alike.
+
 ## Run it
 
 ```sh
