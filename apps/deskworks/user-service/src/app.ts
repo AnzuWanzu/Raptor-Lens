@@ -1,29 +1,33 @@
-import express from 'express';
+import express, { type ErrorRequestHandler } from 'express';
+import {
+  InMemoryUserRepository,
+  type UserRepository,
+} from './repositories/user.repository';
+import { usersRouter } from './routes/users.routes';
+import { UserService } from './services/user.service';
 
-const users = [
-  { id: 'u_1', name: 'Ada Lovelace' },
-  { id: 'u_2', name: 'Grace Hopper' },
-];
+export interface UserAppDeps {
+  users: UserRepository;
+}
 
-export function createApp() {
+/** Wires the layers together. Tests pass their own repository to control the data. */
+export function createApp(deps: Partial<UserAppDeps> = {}) {
+  const users = deps.users ?? new InMemoryUserRepository();
   const app = express();
 
   app.get('/health', (_req, res) => {
     res.json({ service: 'user-service', status: 'ok' });
   });
 
-  app.get('/users', (_req, res) => {
-    res.json(users);
-  });
+  app.use('/users', usersRouter(new UserService(users)));
 
-  app.get('/users/:id', (req, res) => {
-    const user = users.find((candidate) => candidate.id === req.params.id);
-    if (!user) {
-      res.status(404).json({ error: 'user not found' });
-      return;
-    }
-    res.json(user);
-  });
+  // Express knows an error handler by its four arguments, so _next has to stay.
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const onError: ErrorRequestHandler = (error, _req, res, _next) => {
+    console.error('[user-service]', error);
+    res.status(500).json({ error: 'internal error' });
+  };
+  app.use(onError);
 
   return app;
 }

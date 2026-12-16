@@ -1,8 +1,9 @@
 import { createApp } from './app';
+import { loadConfig } from './config';
 
+const { port } = loadConfig();
 const app = createApp();
 
-const port = process.env.PORT || 3101;
 const server = app.listen(port, async (error?: Error) => {
   // A failed listen also reaches the 'error' listener below
   if (error) {
