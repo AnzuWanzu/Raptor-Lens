@@ -1,12 +1,9 @@
 import { createApp } from './app';
+import { loadConfig } from './config';
 
-const app = createApp({
-  failureRate: Number(process.env.PAYMENT_FAILURE_RATE ?? 0),
-  delayMs: Number(process.env.PAYMENT_DELAY_MS ?? 0),
-  declineAbove: Number(process.env.PAYMENT_DECLINE_ABOVE ?? 10_000),
-});
+const { port, payment } = loadConfig();
+const app = createApp(payment);
 
-const port = process.env.PORT || 3103;
 const server = app.listen(port, async (error?: Error) => {
   // A failed listen also reaches the 'error' listener below
   if (error) {
