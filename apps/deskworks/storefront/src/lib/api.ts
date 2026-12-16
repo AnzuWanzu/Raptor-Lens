@@ -1,49 +1,26 @@
-/** Shapes the shop services send. The dev server forwards /api/<service>/... to them. */
+/** Talks to the shop services. The dev server forwards /api/<service>/... to them. */
 
-export type Category = 'input' | 'audio' | 'display' | 'desk';
+import type {
+  ApiError,
+  Order,
+  PlaceOrderRequest,
+  PlaceOrderResponse,
+  Product,
+  ProductCategory,
+  User,
+} from '@deskworks/contracts';
 
-export interface Product {
-  id: string;
-  name: string;
-  description: string;
-  category: Category;
-  /** Whole pesos. */
-  price: number;
-}
+export type { Order, OrderItem, OrderStatus, Product } from '@deskworks/contracts';
 
-export interface Customer {
-  id: string;
-  name: string;
-}
-
-export interface OrderItem {
-  productId: string;
-  name: string;
-  quantity: number;
-  unitPrice: number;
-}
-
-export type OrderStatus = 'confirmed' | 'payment_declined' | 'payment_failed' | 'payment_unknown';
-
-export interface Order {
-  orderId: string;
-  userId: string;
-  items: OrderItem[];
-  amount: number;
-  status: OrderStatus;
-  createdAt?: string;
-}
-
-export interface OrderRequest {
-  userId: string;
-  items: OrderItem[];
-  amount: number;
-}
+/** The storefront's names for the shared shapes. */
+export type Category = ProductCategory;
+export type Customer = User;
+export type OrderRequest = PlaceOrderRequest;
 
 /** What came back from POST /orders: the HTTP status matters as much as the body. */
 export interface CheckoutResult {
   httpStatus: number | null;
-  body: Partial<Order> & { error?: string };
+  body: Partial<PlaceOrderResponse> & Partial<ApiError>;
 }
 
 async function getJson<T>(path: string): Promise<T> {
