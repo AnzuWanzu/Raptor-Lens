@@ -2,12 +2,12 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig(() => ({
   root: import.meta.dirname,
-  cacheDir: '../../../node_modules/.vite/apps/commerce/order-service',
+  cacheDir: '../../../node_modules/.vite/apps/deskworks/payment-service',
   resolve: {
     tsconfigPaths: true,
   },
   test: {
-    name: 'order-service',
+    name: 'payment-service',
     watch: false,
     globals: true,
     environment: 'node',
@@ -15,7 +15,7 @@ export default defineConfig(() => ({
     passWithNoTests: true,
     reporters: ['default'],
     coverage: {
-      reportsDirectory: '../../../coverage/apps/commerce/order-service',
+      reportsDirectory: '../../../coverage/apps/deskworks/payment-service',
       provider: 'v8' as const,
     },
   },

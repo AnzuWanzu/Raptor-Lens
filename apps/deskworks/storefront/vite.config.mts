@@ -24,7 +24,7 @@ const proxy = Object.fromEntries(
 
 export default defineConfig(() => ({
   root: import.meta.dirname,
-  cacheDir: '../../../node_modules/.vite/apps/commerce/storefront',
+  cacheDir: '../../../node_modules/.vite/apps/deskworks/storefront',
   server: {
     port: 4201,
     host: 'localhost',
@@ -40,7 +40,7 @@ export default defineConfig(() => ({
   },
   plugins: [react(), nxReadySignal()],
   build: {
-    outDir: '../../../dist/apps/commerce/storefront',
+    outDir: '../../../dist/apps/deskworks/storefront',
     emptyOutDir: true,
     reportCompressedSize: true,
   },
@@ -52,7 +52,7 @@ export default defineConfig(() => ({
     include: ['{src,tests}/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
     reporters: ['default'],
     coverage: {
-      reportsDirectory: '../../../coverage/apps/commerce/storefront',
+      reportsDirectory: '../../../coverage/apps/deskworks/storefront',
       provider: 'v8' as const,
     },
   },

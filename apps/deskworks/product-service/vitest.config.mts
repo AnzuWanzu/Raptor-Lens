@@ -2,7 +2,7 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig(() => ({
   root: import.meta.dirname,
-  cacheDir: '../../../node_modules/.vite/apps/commerce/product-service',
+  cacheDir: '../../../node_modules/.vite/apps/deskworks/product-service',
   resolve: {
     tsconfigPaths: true,
   },
@@ -15,7 +15,7 @@ export default defineConfig(() => ({
     passWithNoTests: true,
     reporters: ['default'],
     coverage: {
-      reportsDirectory: '../../../coverage/apps/commerce/product-service',
+      reportsDirectory: '../../../coverage/apps/deskworks/product-service',
       provider: 'v8' as const,
     },
   },

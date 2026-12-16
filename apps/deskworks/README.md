@@ -46,7 +46,7 @@ The 27" monitor (₱12,500) is declined by default, because the decline limit is
 ## Break payments on purpose
 
 payment-service reads these environment variables. Set them when you start the shop,
-or put them in `apps/commerce/payment-service/.env`.
+or put them in `apps/deskworks/payment-service/.env`.
 
 | Variable               | Default | Effect                                              |
 | ---------------------- | ------- | --------------------------------------------------- |

@@ -1,7 +1,7 @@
 {
   "name": "storefront",
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "apps/commerce/storefront/src",
+  "sourceRoot": "apps/deskworks/storefront/src",
   "projectType": "application",
   "tags": ["scope:commerce"],
   "// targets": "to see all targets run: nx show project storefront --web",

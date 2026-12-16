@@ -1,7 +1,7 @@
 {
-  "name": "user-service",
+  "name": "product-service",
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "apps/commerce/user-service/src",
+  "sourceRoot": "apps/deskworks/product-service/src",
   "projectType": "application",
   "tags": ["scope:commerce"],
   "targets": {
@@ -19,11 +19,11 @@
         }
       ],
       "outputs": [
-        "{workspaceRoot}/dist/apps/commerce/user-service/package.json",
-        "{workspaceRoot}/dist/apps/commerce/user-service/pnpm-lock.yaml",
-        "{workspaceRoot}/dist/apps/commerce/user-service/pnpm-workspace.yaml",
-        "{workspaceRoot}/dist/apps/commerce/user-service/patches",
-        "{workspaceRoot}/dist/apps/commerce/user-service/local_path_modules"
+        "{workspaceRoot}/dist/apps/deskworks/product-service/package.json",
+        "{workspaceRoot}/dist/apps/deskworks/product-service/pnpm-lock.yaml",
+        "{workspaceRoot}/dist/apps/deskworks/product-service/pnpm-workspace.yaml",
+        "{workspaceRoot}/dist/apps/deskworks/product-service/patches",
+        "{workspaceRoot}/dist/apps/deskworks/product-service/local_path_modules"
       ],
       "options": {
         "buildTarget": "build"
@@ -33,7 +33,7 @@
       "dependsOn": ["build"],
       "cache": true,
       "outputs": [
-        "{workspaceRoot}/dist/apps/commerce/user-service/workspace_modules"
+        "{workspaceRoot}/dist/apps/deskworks/product-service/workspace_modules"
       ],
       "executor": "@nx/js:copy-workspace-modules",
       "options": {
@@ -53,15 +53,15 @@
         "signal": true
       },
       "options": {
-        "buildTarget": "user-service:build",
+        "buildTarget": "product-service:build",
         "runBuildTargetDependencies": false
       },
       "configurations": {
         "development": {
-          "buildTarget": "user-service:build:development"
+          "buildTarget": "product-service:build:development"
         },
         "production": {
-          "buildTarget": "user-service:build:production"
+          "buildTarget": "product-service:build:production"
         }
       }
     }
