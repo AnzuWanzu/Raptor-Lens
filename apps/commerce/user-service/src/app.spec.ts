@@ -35,3 +35,17 @@ describe('GET /users/:id', () => {
     expect(await response.json()).toEqual({ error: 'user not found' });
   });
 });
+
+describe('GET /users', () => {
+  it('lists every customer, so the storefront can offer them as accounts', async () => {
+    const baseUrl = await start();
+
+    const response = await fetch(`${baseUrl}/users`);
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual([
+      { id: 'u_1', name: 'Ada Lovelace' },
+      { id: 'u_2', name: 'Grace Hopper' },
+    ]);
+  });
+});

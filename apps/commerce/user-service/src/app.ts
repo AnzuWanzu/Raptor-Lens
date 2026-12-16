@@ -12,6 +12,10 @@ export function createApp() {
     res.json({ service: 'user-service', status: 'ok' });
   });
 
+  app.get('/users', (_req, res) => {
+    res.json(users);
+  });
+
   app.get('/users/:id', (req, res) => {
     const user = users.find((candidate) => candidate.id === req.params.id);
     if (!user) {
