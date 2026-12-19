@@ -9,6 +9,7 @@ import type {
   ProductCategory,
   User,
 } from '@deskworks/contracts';
+import { HttpError } from './retry';
 
 export type { Order, OrderItem, OrderStatus, Product } from '@deskworks/contracts';
 
@@ -27,7 +28,7 @@ async function getJson<T>(path: string): Promise<T> {
   const response = await fetch(path);
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));
-    throw new Error(body.error ?? `${path} answered ${response.status}`);
+    throw new HttpError(path, response.status, body.error ?? `${path} answered ${response.status}`);
   }
   return response.json();
 }
