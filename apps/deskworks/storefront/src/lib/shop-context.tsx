@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useReducer, useState, type ReactNode } from 'react';
 import { shopApi, type Customer, type Product } from './api';
 import { cartReducer, type CartAction, type CartLine } from './cart';
+import { retryWhileStarting } from './retry';
 
 /** A test account the user-service doesn't know, to try the "user not found" path. */
 export const UNKNOWN_CUSTOMER: Customer = { id: 'u_unknown', name: 'Unknown customer (test)' };
@@ -37,14 +38,17 @@ export function ShopProvider({ children }: { children: ReactNode }) {
   const [cart, dispatch] = useReducer(cartReducer, undefined, () => load<CartLine[]>(CART_KEY, []));
 
   useEffect(() => {
-    shopApi
-      .products()
-      .then(setProducts)
-      .catch((e: Error) => setProductsError(e.message));
-    shopApi
-      .customers()
-      .then(setCustomers)
-      .catch(() => setCustomers([]));
+    let cancelled = false;
+    // Right after `pnpm start:shop` the services may still be starting, so keep asking for a few seconds.
+    retryWhileStarting(shopApi.products)
+      .then((list) => !cancelled && setProducts(list))
+      .catch((e: Error) => !cancelled && setProductsError(e.message));
+    retryWhileStarting(shopApi.customers)
+      .then((list) => !cancelled && setCustomers(list))
+      .catch(() => !cancelled && setCustomers([]));
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(() => localStorage.setItem(CART_KEY, JSON.stringify(cart)), [cart]);
