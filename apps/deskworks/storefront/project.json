@@ -3,7 +3,36 @@
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "apps/deskworks/storefront/src",
   "projectType": "application",
-  "tags": ["scope:commerce"],
+  "tags": [
+    "scope:commerce"
+  ],
   "// targets": "to see all targets run: nx show project storefront --web",
-  "targets": {}
+  "targets": {
+    "serve": {
+      "dependsOn": [
+        {
+          "projects": [
+            "user-service",
+            "product-service",
+            "order-service",
+            "payment-service"
+          ],
+          "target": "serve"
+        }
+      ]
+    },
+    "preview": {
+      "dependsOn": [
+        {
+          "projects": [
+            "user-service",
+            "product-service",
+            "order-service",
+            "payment-service"
+          ],
+          "target": "serve"
+        }
+      ]
+    }
+  }
 }
