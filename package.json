@@ -2,7 +2,10 @@
   "name": "@raptor-lens/source",
   "version": "0.0.0",
   "license": "MIT",
-  "scripts": {},
+  "scripts": {
+    "start:shop": "nx run-many -t serve -p user-service product-service order-service payment-service storefront",
+    "test:shop": "nx run-many -t test -p user-service product-service order-service payment-service storefront"
+  },
   "private": true,
   "devDependencies": {
     "@eslint/js": "^10.0.0",
